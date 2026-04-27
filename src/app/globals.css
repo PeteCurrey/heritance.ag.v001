@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-sepia: #8B6F47;
+  --color-heritage: #2D4A2D;
+  --color-parchment: #F5EDD3;
+  --color-warm-white: #FDFBF6;
+  --color-gold: #C9A050;
+  --color-mist: #E8DDD0;
+  --color-charcoal: #1C1C1C;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-playfair: var(--font-playfair);
+  --font-lora: var(--font-lora);
+  --font-inter: var(--font-inter);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-film-develop: film-develop 2s ease-out forwards;
+  --animate-page-reveal: page-reveal 0.8s ease-out forwards;
+  --animate-tree-grow: tree-grow 3s ease-in-out forwards;
+
+  @keyframes film-develop {
+    0% { filter: blur(10px) grayscale(100%); opacity: 0; }
+    50% { filter: blur(4px) grayscale(50%); opacity: 0.5; }
+    100% { filter: blur(0) grayscale(0); opacity: 1; }
+  }
+
+  @keyframes page-reveal {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  @keyframes tree-grow {
+    0% { stroke-dashoffset: 1000; }
+    100% { stroke-dashoffset: 0; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+:root {
+  --background: var(--color-warm-white);
+  --foreground: var(--color-charcoal);
 }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-lora);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  font-weight: 700;
+  color: var(--color-heritage);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+.font-playfair {
+  font-family: var(--font-playfair);
+}
+
+.font-lora {
+  font-family: var(--font-lora);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-warm-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-mist);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sepia);
+}
+
